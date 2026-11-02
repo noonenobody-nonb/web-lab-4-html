@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV — Лабораторна робота №4</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Скрипт підключено з атрибутом defer: виконується після побудови DOM -->
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <h1>Волошко Владислав Віталійович</h1>
+          <p class="subtitle">Студент спеціальності «Кібербезпека»</p>
+        </div>
+
+        <!-- Перемикач денної / нічної теми -->
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__text">Нічна тема</span>
+        </button>
+      </div>
+
+      <nav>
+        <a href="#experience">Досвід роботи</a>
+        <a href="#education">Освіта</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+      <p id="theme-info" class="theme-info"></p>
+    </header>
+
+    <main class="cv-grid">
+      <section id="experience" class="card">
+        <h2>Досвід роботи</h2>
+        <article>
+          <h3>Сертифіковане нічого</h3>
+          <img src="images/images.jpeg" alt="Secret is here" class="cv-img">
+        </article>
+      </section>
+
+      <section id="education" class="card">
+        <h2>Освіта</h2>
+        <article>
+          <h3>Бакалавр, Кібербезпека</h3>
+          <p>Національний університет «Львівська політехніка» | 2025 — 2029 (очікуваний випуск)</p>
+        </article>
+
+        <div class="skills-block">
+          <h3>Навички</h3>
+          <p><strong>Мови програмування:</strong> C#, Python, SQL</p>
+          <p><strong>Вебтехнології:</strong> HTML5, CSS3, JavaScript, React, Node.js</p>
+        </div>
+
+        <button id="open-feedback" class="btn" type="button">Зворотний зв'язок</button>
+      </section>
+
+      <!-- Відгуки попередніх роботодавців (завантажуються з сервера) -->
+      <section id="reviews" class="card reviews-card">
+        <h2>Відгуки попередніх роботодавців</h2>
+        <p id="reviews-status" class="muted">Завантаження відгуків…</p>
+        <ul id="reviews-list" class="reviews-list"></ul>
+      </section>
+    </main>
+
+    <footer id="contact" class="card footer-card">
+      <h2>Контакти</h2>
+      <p>Зв'язатися зі мною:</p>
+      <p>Email: <a href="mailto:vladyslav.voloshko.kb.2025@lpnu.ua">vladyslav.voloshko.kb.2025@lpnu.ua</a></p>
+      <p>GitHub: <a href="https://github.com/noonenobody-nonb" target="_blank" rel="noreferrer">github.com</a></p>
+
+      <!-- Вміст localStorage (інформація про ОС та браузер) -->
+      <div class="system-info">
+        <h3>Інформація про систему та браузер <span class="muted">(з localStorage)</span></h3>
+        <table class="info-table">
+          <thead>
+            <tr><th>Ключ</th><th>Значення</th></tr>
+          </thead>
+          <tbody id="system-info-body"></tbody>
+        </table>
+      </div>
+
+      <p class="copyright">&copy; 2026 Лабораторна робота №4. Усі права захищено.</p>
+    </footer>
+
+    <!-- Модальне вікно з формою зворотного зв'язку -->
+    <div id="feedback-modal" class="modal" hidden>
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+        <button class="modal__close" type="button" aria-label="Закрити" data-close>&times;</button>
+        <h2 id="feedback-title">Зворотний зв'язок</h2>
+        <p class="muted">Залиште повідомлення — я обов'язково відповім.</p>
+
+        <!-- Форма надсилається на сервіс Formspree, який пересилає її на e-mail -->
+        <form id="feedback-form" class="feedback-form"
+              action="https://formspree.io/f/moeepykl" method="POST">
+          <label>
+            Ім’я
+            <input type="text" name="name" required placeholder="Іван Петренко">
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required placeholder="ivan@example.com">
+          </label>
+          <label>
+            Номер телефону
+            <input type="tel" name="phone" required placeholder="+380 XX XXX XX XX"
+                   pattern="^\+?[0-9\s\(\)\-]{10,18}$">
+          </label>
+          <label>
+            Повідомлення
+            <textarea name="message" rows="4" required placeholder="Ваше повідомлення…"></textarea>
+          </label>
+          <input type="hidden" name="_subject" value="Нове повідомлення з CV-сайту (ЛР №4)">
+          <button type="submit" class="btn">Надіслати</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
