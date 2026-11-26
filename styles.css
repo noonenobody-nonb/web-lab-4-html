@@ -4,30 +4,32 @@
  * ========================================================= */
 :root {
   --bg: #f4f2fa;
-  --surface: #ffffff;
+  --surface: rgba(255, 255, 255, 0.85);  /* передній план: 85% непрозорості */
   --border: #ddd6ee;
   --text: #1f1d2b;
   --muted: #6b6880;
   --accent: #6d28d9;
   --accent-2: #0f8f84;
   --shadow: 0 4px 14px rgba(60, 40, 120, 0.12);
-  --input-bg: #faf9fd;
+  --input-bg: rgba(250, 249, 253, 0.85);
   --success: #15803d;
   --error: #c62828;
+  --bg-image: url('images/light.jpg'); /* фон денної теми */
 }
 
 body.dark-mode {
   --bg: #121212;
-  --surface: #1e1e1e;
+  --surface: rgba(30, 30, 30, 0.85);     /* передній план: 85% непрозорості */
   --border: #333333;
   --text: #e0e0e0;
   --muted: #9e9e9e;
   --accent: #bb86fc;
   --accent-2: #03dac6;
   --shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
-  --input-bg: #262626;
+  --input-bg: rgba(38, 38, 38, 0.85);
   --success: #4ade80;
   --error: #ff6b6b;
+  --bg-image: url('images/dark.jpg');  /* фон нічної теми */
 }
 
 /* Явне керування блоковою моделлю */
@@ -45,7 +47,13 @@ body {
   max-width: 1000px;
   margin: 0 auto;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* Фонове зображення змінюється разом із темою через змінну --bg-image */
   background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--text);
   transition: background-color 0.3s, color 0.3s;
 }
@@ -77,10 +85,15 @@ h3 {
   font-size: 0.9rem;
 }
 
-/* Шапка */
+/* Шапка — картка з власним фоном, щоб текст читався поверх зображення */
 .site-header {
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: background-color 0.3s, border-color 0.3s;
 }
 
 .header-top {
